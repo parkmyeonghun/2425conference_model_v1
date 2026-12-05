@@ -13,13 +13,14 @@
 | 지표 | 값 |
 |---|---|
 | 텍스트·음성 융합 모델 정확도 | **99.8%** (F1 0.996) |
-| 음성 단독 모델 오탐("변조만 있는 정상 통화") 해소 | 162건 중 **40건** |
+| "변조만 있는 정상 통화"(162건) 오탐 | 음성 단독 **40건 → 융합 0건** |
+| 단일 모달리티 정확도 | 텍스트만 0.74–0.75 · 음성만 0.73–0.93 |
 
 ## 담당
 
 - 참고 논문의 Late Fusion(점수 가중합) 구조 분석: 한쪽 모달리티 점수만 높아도 통과되는 구조라 "변조만 있고 피싱은 아닌" 통화에서 오탐이 생기는 원인 규명
 - **Gated Cross-Attention 융합 구조** 설계·구현 (텍스트 = Query, 음성 = Key/Value, 게이트로 음성 기여도 학습)
-- Late / Gated 융합 방식 Ablation 실험
+- 융합 방식 3종(Late Fusion · Concat · Gated Cross-Attention)과 모달리티별 Ablation 실험 (이 저장소에는 Late·Gated 코드 포함)
 
 ## 구조
 
@@ -53,4 +54,4 @@ python inference_engine.py   # 더미 입력으로 출력 텐서 형상 점검
 
 ## 기술 스택
 
-Python · PyTorch · Hugging Face Transformers · HuBERT · Whisper · torchaudio
+Python · PyTorch · Hugging Face Transformers · KoBERT · HuBERT · Whisper · torchaudio
